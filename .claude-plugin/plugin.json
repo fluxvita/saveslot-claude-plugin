@@ -1,0 +1,15 @@
+{
+  "name": "saveslot",
+  "displayName": "SaveSlot",
+  "version": "0.1.0",
+  "description": "Connect Claude to SaveSlot: the user's long-term record of spending, workouts, budgets, progress and anything else they track, shared by every agent they use.",
+  "author": { "name": "FluxVita", "url": "https://saveslot.ai" },
+  "homepage": "https://saveslot.ai/agent-plugins/claude/",
+  "repository": "https://github.com/fluxvita/saveslot-claude-plugin",
+  "license": "Apache-2.0",
+  "keywords": ["saveslot", "mcp", "personal-data", "memory", "tracking"],
+  "documentationUrl": "https://saveslot.ai/agent-plugins/claude/",
+  "supportUrl": "https://saveslot.ai/support",
+  "privacyPolicyUrl": "https://saveslot.ai/privacy",
+  "termsOfServiceUrl": "https://saveslot.ai/terms"
+}

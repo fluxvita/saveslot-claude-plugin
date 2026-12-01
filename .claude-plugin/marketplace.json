@@ -1,0 +1,12 @@
+{
+  "name": "saveslot",
+  "description": "The SaveSlot plugin for Claude Code, by FluxVita.",
+  "owner": { "name": "FluxVita", "url": "https://saveslot.ai" },
+  "plugins": [
+    {
+      "name": "saveslot",
+      "source": "./",
+      "description": "Connect Claude to SaveSlot, the user's long-term record shared by every agent they use."
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+# SaveSlot for Claude
+
+[English](README.md)
+
+把 Claude 接到 [SaveSlot](https://saveslot.ai)：你长期记录的开销、训练、预算、进度和其他想跟踪的事，所有 Agent 共用一份，每个值都带来源和历史。你在 Claude、ChatGPT、Codex 或其他已接入的 Agent 里记下的，下一个 Agent 都能接着用。
+
+插件给 Claude Code 加两样东西：
+
+- SaveSlot 的 MCP 服务（`https://api.saveslot.ai/mcp`），用 OAuth 登录，不用复制 API 密钥；
+- 一个 `saveslot` 技能，告诉 Claude 什么时候适合用 SaveSlot、什么时候查、什么时候提议记下来。
+
+在 claude.ai 和 Claude 应用里，改用连接器接入，见[在 Claude 里使用 SaveSlot](https://saveslot.ai/agent-plugins/claude/)。
+
+## 安装
+
+```text
+/plugin marketplace add fluxvita/saveslot-claude-plugin
+/plugin install saveslot@saveslot
+```
+
+或在终端里：`claude plugin marketplace add fluxvita/saveslot-claude-plugin`，再 `claude plugin install saveslot@saveslot`。
+
+然后运行 `/mcp`，选中 `plugin:saveslot:saveslot` 并完成认证。浏览器会打开一个页面：登录 SaveSlot（没有账号可以免费注册），选择允许 Claude 做哪些事。之后问一句「这个月吃饭花了多少？」试试。
+
+## Claude 会怎么用
+
+- **查**：你问到自己的数字、进度或过去的事，或者要根据这些数据做计划、总结时，它去读你的记录。
+- **记**：你让它记下或更正的，它直接记。你提到一条属于已有表的新数据、但没让它记时，它会先问一句要不要记，你同意了再记。
+- **不记**：你只是在问、在假设、在闲聊，或者是它推断出来、你没说出口的，都不记。
+
+在 https://app.saveslot.ai 的 Agent 页面可以查看和撤销这个连接。
+
+## 升级和卸载
+
+在终端里：
+
+```sh
+claude plugin marketplace update saveslot
+claude plugin update saveslot@saveslot
+claude plugin uninstall saveslot@saveslot
+```
+
+## 排错
+
+- **看不到 SaveSlot 的工具**：运行 `/mcp`，如果 `plugin:saveslot:saveslot` 显示需要认证，完成认证即可。
+- **调用报授权错误**：连接已被撤销或过期，在 `/mcp` 里重新认证。
+- **登录页没有自动打开**：`/mcp` 会打印地址，在同一台机器的浏览器里打开。
+
+## 隐私
+
+插件本身不保存数据，也不主动往外发任何东西。只有 Claude 调用 SaveSlot 工具时，才带着你登录得到的令牌请求 SaveSlot 服务器。详见 https://saveslot.ai/privacy 。
+
+## 参与贡献
+
+改插件、跑检查见 [DEVELOPMENT.md](DEVELOPMENT.md)；拉取请求怎么提、怎么审见[参与贡献](https://github.com/fluxvita/.github/blob/main/CONTRIBUTING.zh-CN.md)。
+
+## 支持
+
+support@saveslot.ai
+
+## 许可证
+
+Apache-2.0

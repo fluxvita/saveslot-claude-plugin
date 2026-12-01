@@ -1,0 +1,16 @@
+{
+  "name": "saveslot-claude-plugin",
+  "private": true,
+  "description": "Development scripts for the SaveSlot plugin for Claude. The plugin itself is the files Claude Code reads: .claude-plugin/, .mcp.json and skills/.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "packageManager": "pnpm@12.14.0",
+  "engines": { "node": ">=24.22.1" },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "validate": "claude plugin validate . --strict --profile directory",
+    "title": "node scripts/check-title.mjs",
+    "dco": "node scripts/check-dco.mjs",
+    "check": "pnpm test && pnpm validate"
+  }
+}

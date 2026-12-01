@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "saveslot": {
+      "type": "http",
+      "url": "https://api.saveslot.ai/mcp"
+    }
+  }
+}

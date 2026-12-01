@@ -1,0 +1,50 @@
+# 开发说明
+
+[English](DEVELOPMENT.md) · 简体中文
+
+插件怎么组成、怎么在 Claude Code 里试改动、拉取请求要过哪些检查。安装和使用见 [README](README.zh-CN.md)。拉取请求怎么提、怎么审见[参与贡献](https://github.com/fluxvita/.github/blob/main/CONTRIBUTING.zh-CN.md)：标题用 conventional commits，每个提交 `git commit -s`，不加 AI 署名，squash 合并。
+
+## 组成
+
+| 文件 | 作用 |
+| --- | --- |
+| `.claude-plugin/plugin.json` | 插件清单：名称 `saveslot`、版本、插件目录里显示的链接。 |
+| `.claude-plugin/marketplace.json` | 把本仓库变成只含一个插件的 marketplace，`/plugin marketplace add fluxvita/saveslot-claude-plugin` 才能用。 |
+| `.claude-plugin/icon.png` | 列表图标：方形 PNG，1024 像素。 |
+| `.mcp.json` | 托管的 SaveSlot MCP 服务，走 HTTP。登录用 OAuth，从服务器的 401 自动发现；文件里没有密钥。 |
+| `skills/saveslot/SKILL.md` | 什么时候适合用 SaveSlot、什么时候查、什么时候提议记下来，以及怎么接上。 |
+
+没有构建步骤，也不用安装依赖：Claude Code 直接读这些文件。`package.json` 只放开发用的脚本。
+
+### 技能
+
+技能说明什么时候适合用 SaveSlot，不催 Claude 去用，也不提别的工具（插件目录会拒绝要求 Claude 做工具职能以外的事、或干扰别的工具的文字）。用户提到一条新数据但没让记时，技能让 Claude 先问一句，用户同意再记；用户没说出口的不记。`test/plugin.test.mjs` 会检查这些措辞。
+
+## 准备
+
+Node 24（`.nvmrc`）、pnpm（`package.json` 的 `packageManager`；`corepack enable` 即可），以及 Claude Code：检查要跑它的 `claude plugin validate`。
+
+```sh
+pnpm check
+```
+
+| 脚本 | 检查 |
+| --- | --- |
+| `pnpm test` | 插件清单、marketplace 条目、MCP 服务、技能措辞、图标、CHANGELOG 版本、插件目录不收的文件。 |
+| `pnpm validate` | `claude plugin validate . --strict --profile directory`：格式，以及插件目录会拒收的问题。 |
+
+CI 还会检查拉取请求标题（`pnpm title "<标题>"`）、签名（`pnpm dco`），并扫描密钥。
+
+## 在 Claude Code 里试改动
+
+不安装，只在一次会话里加载工作目录：
+
+```sh
+claude --plugin-dir /absolute/path/to/saveslot-claude-plugin
+```
+
+然后用 `/mcp` 认证。用测试账号，不要用自己的真实数据。
+
+## 发布
+
+用户通过 marketplace 从 `main` 安装，所以合并进 `main` 就是发布。需要用户收到的改动，在同一个拉取请求里升 `.claude-plugin/plugin.json` 的 `version`，并在 `CHANGELOG.md` 加上这一版；合并后用 `claude plugin tag` 给那个提交打标签。上架 Claude 插件目录由维护者另行提交。
