@@ -52,7 +52,7 @@ claude plugin uninstall saveslot@saveslot
 
 ## 参与贡献
 
-改插件、跑检查见 [DEVELOPMENT.md](DEVELOPMENT.md)；拉取请求怎么提、怎么审见[参与贡献](https://github.com/fluxvita/.github/blob/main/CONTRIBUTING.zh-CN.md)。
+改插件、跑检查见 [DEVELOPMENT.md](DEVELOPMENT.md)；拉取请求怎么提、怎么审见[参与贡献](https://github.com/fluxvita/saveslot/blob/main/CONTRIBUTING.zh-CN.md)。
 
 ## 支持
 
