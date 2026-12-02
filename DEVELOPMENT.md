@@ -2,7 +2,7 @@
 
 English · [简体中文](DEVELOPMENT.zh-CN.md)
 
-How the plugin is put together, how to try a change in Claude Code, and the checks a pull request must pass. To install and use it, see the [README](README.md). How pull requests are made and reviewed is in [CONTRIBUTING](https://github.com/fluxvita/.github/blob/main/CONTRIBUTING.md): Conventional Commit titles, `git commit -s` on every commit, no AI attribution, squash merges.
+How the plugin is put together, how to try a change in Claude Code, and the checks a pull request must pass. To install and use it, see the [README](README.md). How pull requests are made and reviewed is in [CONTRIBUTING](https://github.com/fluxvita/saveslot/blob/main/CONTRIBUTING.md): Conventional Commit titles, `git commit -s` on every commit, no AI attribution, squash merges.
 
 ## What is in it
 

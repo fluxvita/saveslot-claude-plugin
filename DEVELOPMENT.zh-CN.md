@@ -2,7 +2,7 @@
 
 [English](DEVELOPMENT.md) · 简体中文
 
-插件怎么组成、怎么在 Claude Code 里试改动、拉取请求要过哪些检查。安装和使用见 [README](README.zh-CN.md)。拉取请求怎么提、怎么审见[参与贡献](https://github.com/fluxvita/.github/blob/main/CONTRIBUTING.zh-CN.md)：标题用 conventional commits，每个提交 `git commit -s`，不加 AI 署名，squash 合并。
+插件怎么组成、怎么在 Claude Code 里试改动、拉取请求要过哪些检查。安装和使用见 [README](README.zh-CN.md)。拉取请求怎么提、怎么审见[参与贡献](https://github.com/fluxvita/saveslot/blob/main/CONTRIBUTING.zh-CN.md)：标题用 conventional commits，每个提交 `git commit -s`，不加 AI 署名，squash 合并。
 
 ## 组成
 

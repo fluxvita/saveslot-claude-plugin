@@ -52,7 +52,7 @@ The plugin holds no data and sends nothing by itself. Claude calls the SaveSlot 
 
 ## Contributing
 
-See [DEVELOPMENT.md](DEVELOPMENT.md) for working on the plugin and running its checks, and [CONTRIBUTING](https://github.com/fluxvita/.github/blob/main/CONTRIBUTING.md) for how pull requests are made and reviewed.
+See [DEVELOPMENT.md](DEVELOPMENT.md) for working on the plugin and running its checks, and [CONTRIBUTING](https://github.com/fluxvita/saveslot/blob/main/CONTRIBUTING.md) for how pull requests are made and reviewed.
 
 ## Support
 
