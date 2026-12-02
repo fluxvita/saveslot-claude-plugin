@@ -8,13 +8,13 @@ How the plugin is put together, how to try a change in Claude Code, and the chec
 
 | File | What it does |
 | --- | --- |
-| `.claude-plugin/plugin.json` | The manifest: name `saveslot`, version, links shown in the plugin directory. |
-| `.claude-plugin/marketplace.json` | Makes this repository a marketplace of one plugin, so `/plugin marketplace add fluxvita/saveslot-claude-plugin` works. |
-| `.claude-plugin/icon.png` | The listing icon: a square PNG, 1024 px. |
-| `.mcp.json` | The hosted SaveSlot MCP server over HTTP. Sign-in is OAuth, discovered from the server's 401; no key or secret is in the file. |
-| `skills/saveslot/SKILL.md` | When SaveSlot fits, when to read, when to offer to record, and how to connect. |
+| `plugin/.claude-plugin/plugin.json` | The manifest: name `saveslot`, version, links shown in the plugin directory. |
+| `.claude-plugin/marketplace.json` | Makes this repository a marketplace of one plugin, the `plugin/` folder, so `/plugin marketplace add fluxvita/saveslot-claude-plugin` works. |
+| `plugin/.claude-plugin/icon.png` | The listing icon: a square PNG, 1024 px. |
+| `plugin/.mcp.json` | The hosted SaveSlot MCP server over HTTP. Sign-in is OAuth, discovered from the server's 401; no key or secret is in the file. |
+| `plugin/skills/saveslot/SKILL.md` | When SaveSlot fits, when to read, when to offer to record, and how to connect. |
 
-There is no build step and nothing to install: Claude Code reads these files as they are. `package.json` only holds the development scripts.
+There is no build step and nothing to install: Claude Code reads these files as they are. The plugin is the `plugin/` folder, and only that folder is submitted to the Claude plugin directory, which takes Markdown, JSON and images but not scripts, package files or lockfiles from an organization that is not verified. Everything else (`package.json`, the tests, the scripts, CI) stays at the repository root.
 
 ### The skill
 
@@ -31,7 +31,7 @@ pnpm check
 | Script | Checks |
 | --- | --- |
 | `pnpm test` | The manifest, the marketplace entry, the MCP server, the skill's wording, the icon, the CHANGELOG version, files the directory refuses. |
-| `pnpm validate` | `claude plugin validate . --strict --profile directory`: the format, and what the plugin directory refuses a submission for. |
+| `pnpm validate` | `claude plugin validate plugin --strict --profile directory`: the format, and what the plugin directory refuses a submission for; then the marketplace at the root. |
 
 CI also checks the pull request title (`pnpm title "<title>"`), the sign-offs (`pnpm dco`) and scans for secrets.
 
@@ -40,11 +40,11 @@ CI also checks the pull request title (`pnpm title "<title>"`), the sign-offs (`
 Load your working copy for one session, without installing it:
 
 ```sh
-claude --plugin-dir /absolute/path/to/saveslot-claude-plugin
+claude --plugin-dir /absolute/path/to/saveslot-claude-plugin/plugin
 ```
 
 Then `/mcp` to authenticate. Use a test account, never your own data.
 
 ## Releasing
 
-Users install from `main` through the marketplace, so a merge to `main` is a release. A change users should receive bumps `version` in `.claude-plugin/plugin.json` and adds its entry to `CHANGELOG.md`, in the same pull request; `claude plugin tag` then tags the merged commit. Listing in the Claude plugin directory is submitted separately by the maintainers.
+Users install from `main` through the marketplace, so a merge to `main` is a release. A change users should receive bumps `version` in `plugin/.claude-plugin/plugin.json` and adds its entry to `CHANGELOG.md`, in the same pull request; `claude plugin tag` then tags the merged commit. Listing in the Claude plugin directory is submitted separately by the maintainers.
