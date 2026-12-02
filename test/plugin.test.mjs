@@ -9,10 +9,10 @@ const root = new URL('../', import.meta.url)
 const read = (path) => readFile(new URL(path, root), 'utf8')
 const json = async (path) => JSON.parse(await read(path))
 
-const plugin = await json('.claude-plugin/plugin.json')
+const plugin = await json('plugin/.claude-plugin/plugin.json')
 const marketplace = await json('.claude-plugin/marketplace.json')
-const mcp = await json('.mcp.json')
-const skill = await read('skills/saveslot/SKILL.md')
+const mcp = await json('plugin/.mcp.json')
+const skill = await read('plugin/skills/saveslot/SKILL.md')
 
 test('the plugin is named saveslot, versioned, and licensed Apache-2.0', () => {
   assert.equal(plugin.name, 'saveslot')
@@ -21,11 +21,11 @@ test('the plugin is named saveslot, versioned, and licensed Apache-2.0', () => {
   assert.equal(plugin.repository, 'https://github.com/fluxvita/saveslot-claude-plugin')
 })
 
-test('the marketplace lists this plugin from the repository root, at the same name', () => {
+test('the marketplace lists this plugin from the plugin/ folder, at the same name', () => {
   assert.equal(marketplace.name, 'saveslot')
   assert.deepEqual(
     marketplace.plugins.map((p) => [p.name, p.source]),
-    [['saveslot', './']],
+    [['saveslot', './plugin']],
   )
 })
 
@@ -72,7 +72,7 @@ test('the skill keeps the rules the cross-platform runs showed are needed', () =
 })
 
 test('the icon is a square PNG the directory takes', async () => {
-  const icon = await readFile(new URL('.claude-plugin/icon.png', root))
+  const icon = await readFile(new URL('plugin/.claude-plugin/icon.png', root))
   assert.equal(icon.subarray(1, 4).toString(), 'PNG')
   const width = icon.readUInt32BE(16)
   const height = icon.readUInt32BE(20)
@@ -92,4 +92,18 @@ test('nothing the directory refuses: no .DS_Store, no file over 256 KiB', async 
     }
   }
   await walk(root)
+})
+
+test('the plugin folder holds only what the directory takes from an unverified organization', async () => {
+  // The directory is given plugin/ alone. Scripts, package files, lockfiles and tests stay at the
+  // repository root; plugin/ keeps Markdown, JSON and the PNG icon.
+  const allowed = /\.(md|json|png)$/
+  const walk = async (dir) => {
+    for (const entry of await readdir(dir, { withFileTypes: true })) {
+      const path = new URL(entry.name + (entry.isDirectory() ? '/' : ''), dir)
+      if (entry.isDirectory()) await walk(path)
+      else assert.match(entry.name, allowed, path.pathname)
+    }
+  }
+  await walk(new URL('plugin/', root))
 })

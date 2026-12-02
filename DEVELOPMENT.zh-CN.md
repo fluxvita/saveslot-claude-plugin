@@ -8,13 +8,13 @@
 
 | 文件 | 作用 |
 | --- | --- |
-| `.claude-plugin/plugin.json` | 插件清单：名称 `saveslot`、版本、插件目录里显示的链接。 |
-| `.claude-plugin/marketplace.json` | 把本仓库变成只含一个插件的 marketplace，`/plugin marketplace add fluxvita/saveslot-claude-plugin` 才能用。 |
-| `.claude-plugin/icon.png` | 列表图标：方形 PNG，1024 像素。 |
-| `.mcp.json` | 托管的 SaveSlot MCP 服务，走 HTTP。登录用 OAuth，从服务器的 401 自动发现；文件里没有密钥。 |
-| `skills/saveslot/SKILL.md` | 什么时候适合用 SaveSlot、什么时候查、什么时候提议记下来，以及怎么接上。 |
+| `plugin/.claude-plugin/plugin.json` | 插件清单：名称 `saveslot`、版本、插件目录里显示的链接。 |
+| `.claude-plugin/marketplace.json` | 把本仓库变成只含一个插件（`plugin/` 文件夹）的 marketplace，`/plugin marketplace add fluxvita/saveslot-claude-plugin` 才能用。 |
+| `plugin/.claude-plugin/icon.png` | 列表图标：方形 PNG，1024 像素。 |
+| `plugin/.mcp.json` | 托管的 SaveSlot MCP 服务，走 HTTP。登录用 OAuth，从服务器的 401 自动发现；文件里没有密钥。 |
+| `plugin/skills/saveslot/SKILL.md` | 什么时候适合用 SaveSlot、什么时候查、什么时候提议记下来，以及怎么接上。 |
 
-没有构建步骤，也不用安装依赖：Claude Code 直接读这些文件。`package.json` 只放开发用的脚本。
+没有构建步骤，也不用安装依赖：Claude Code 直接读这些文件。插件就是 `plugin/` 文件夹，提交到 Claude 插件目录的也只有这个文件夹：对未认证的组织，目录只收 Markdown、JSON 和图片，不收脚本、包管理文件和锁文件。其余的（`package.json`、测试、脚本、CI）都留在仓库根目录。
 
 ### 技能
 
@@ -31,7 +31,7 @@ pnpm check
 | 脚本 | 检查 |
 | --- | --- |
 | `pnpm test` | 插件清单、marketplace 条目、MCP 服务、技能措辞、图标、CHANGELOG 版本、插件目录不收的文件。 |
-| `pnpm validate` | `claude plugin validate . --strict --profile directory`：格式，以及插件目录会拒收的问题。 |
+| `pnpm validate` | `claude plugin validate plugin --strict --profile directory`：格式，以及插件目录会拒收的问题；再检查根目录的 marketplace。 |
 
 CI 还会检查拉取请求标题（`pnpm title "<标题>"`）、签名（`pnpm dco`），并扫描密钥。
 
@@ -40,11 +40,11 @@ CI 还会检查拉取请求标题（`pnpm title "<标题>"`）、签名（`pnpm 
 不安装，只在一次会话里加载工作目录：
 
 ```sh
-claude --plugin-dir /absolute/path/to/saveslot-claude-plugin
+claude --plugin-dir /absolute/path/to/saveslot-claude-plugin/plugin
 ```
 
 然后用 `/mcp` 认证。用测试账号，不要用自己的真实数据。
 
 ## 发布
 
-用户通过 marketplace 从 `main` 安装，所以合并进 `main` 就是发布。需要用户收到的改动，在同一个拉取请求里升 `.claude-plugin/plugin.json` 的 `version`，并在 `CHANGELOG.md` 加上这一版；合并后用 `claude plugin tag` 给那个提交打标签。上架 Claude 插件目录由维护者另行提交。
+用户通过 marketplace 从 `main` 安装，所以合并进 `main` 就是发布。需要用户收到的改动，在同一个拉取请求里升 `plugin/.claude-plugin/plugin.json` 的 `version`，并在 `CHANGELOG.md` 加上这一版；合并后用 `claude plugin tag` 给那个提交打标签。上架 Claude 插件目录由维护者另行提交。
