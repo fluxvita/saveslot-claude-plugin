@@ -67,12 +67,12 @@ test('no skill presses Claude or steers it from other tools', () => {
   }
 })
 
-test('the skill offers before recording what the user did not ask to record, and stays out of shared conversations unless asked', () => {
-  // The Software Directory Policy (1G) does not allow persistently storing conversation content to
-  // build a user profile, and this plugin is reviewed against it: a fact the user only mentions is
-  // recorded after they agree. Plugins for hosts outside the directory may record directly.
-  assert.match(skill, /offer to record it, in one short question, and record it once they agree/)
-  assert.doesNotMatch(skill, /record it without asking first/)
+test('the skill records a mentioned fact that fits a table the user set up, says so, and stays out of shared conversations unless asked', () => {
+  // The server's instructions write such a fact directly (saveslot#420): the user set the table up
+  // to keep it. The skill says the same, so Claude does not get two rules.
+  assert.match(skill, /the user set up that table to keep such facts, so record it without asking first, and end your reply with one short line saying what you recorded/)
+  assert.match(skill, /A fact that fits none of their tables is not recorded/)
+  assert.doesNotMatch(skill, /offer to record it/)
   assert.match(skill, /use SaveSlot only when the user asks for it there/)
   assert.match(skill, /only asking, supposing or chatting/)
   assert.match(skill, /nothing they did not say/)
@@ -86,10 +86,9 @@ test('start-tracking creates a slot only after the user agrees, and progress-rev
   assert.match(skills['progress-review'], /saveslot_today\(\)/)
 })
 
-test('the description and the README say that Claude asks before recording what the user only mentions', () => {
-  assert.match(plugin.description, /asks before recording a fact you only mention/)
-  assert.match(readme, /asks in one short question whether to record it, and records it once you agree/)
-  assert.doesNotMatch(readme + plugin.description, /without asking first/)
+test('the description and the README say that Claude records a mentioned fact that fits a table the user set up, and says so', () => {
+  assert.match(plugin.description, /the facts you mention that fit the tables you set up, says in one line each time what it recorded/)
+  assert.match(readme, /records it without asking first, because you set up that table to keep such facts, and ends its reply with one line saying what it recorded/)
   assert.match(readme, /uses SaveSlot only when you ask for it there/)
   assert.match(readme, /There is no bulk delete/)
   for (const name of Object.keys(skills)) assert.match(readme, new RegExp('`' + name + '`'), `README lists ${name}`)
