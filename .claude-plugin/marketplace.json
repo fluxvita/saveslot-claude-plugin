@@ -1,8 +1,8 @@
 {
   "name": "saveslot",
-  "description": "The SaveSlot plugin for Claude Code, by Fluxvita Corporation.",
+  "description": "The SaveSlot plugin for Claude Code, by FluxVita Corporation.",
   "owner": {
-    "name": "Fluxvita Corporation",
+    "name": "FluxVita Corporation",
     "url": "https://saveslot.ai"
   },
   "plugins": [
