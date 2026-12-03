@@ -26,6 +26,7 @@ Then run `/mcp`, select `plugin:saveslot:saveslot` and authenticate. A browser p
 
 - **Reads** your records when you ask about your own numbers, progress or past, or want a plan or summary built on them.
 - **Records** what you ask it to record or correct. When you mention a new fact that fits one of your tables without asking, it offers to record it and waits for your yes.
+- **In group chats** and anywhere else other people can read the replies, it uses SaveSlot only when you ask for it there.
 - **Never records** what you only ask about, suppose or chat about, or what it inferred and you did not say.
 
 You can see and revoke the connection on the Agents page at https://app.saveslot.ai.

@@ -1,7 +1,7 @@
 {
   "name": "saveslot",
   "displayName": "SaveSlot",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Connect Claude to SaveSlot: the user's long-term record of spending, workouts, budgets, progress and anything else they track, shared by every agent they use.",
   "author": { "name": "FluxVita", "url": "https://saveslot.ai" },
   "homepage": "https://saveslot.ai/agent-plugins/claude/",

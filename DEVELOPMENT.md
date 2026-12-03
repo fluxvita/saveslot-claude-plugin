@@ -18,7 +18,7 @@ There is no build step and nothing to install: Claude Code reads these files as 
 
 ### The skill
 
-The skill describes when SaveSlot fits; it does not press Claude to use it, and it says nothing about other tools (the directory rejects text that tells Claude how to behave beyond the tool's function or interferes with other tools). When the user mentions a new fact without asking for it to be recorded, the skill has Claude offer first and record after a yes; nothing the user did not say is recorded. `test/plugin.test.mjs` checks these words.
+The skill describes when SaveSlot fits; it does not press Claude to use it, and it says nothing about other tools (the directory rejects text that tells Claude how to behave beyond the tool's function or interferes with other tools). When the user mentions a new fact without asking for it to be recorded, the skill has Claude offer first and record after a yes (the Software Directory Policy, 1G, does not allow storing conversation content to build a user profile); where people other than the user can read the replies, Claude uses SaveSlot only when the user asks for it there; nothing the user did not say is recorded. `test/plugin.test.mjs` checks these words.
 
 ## Setup
 
