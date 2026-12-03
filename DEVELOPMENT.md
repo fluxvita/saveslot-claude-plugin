@@ -12,7 +12,7 @@ How the plugin is put together, how to try a change in Claude Code, and the chec
 | `.claude-plugin/marketplace.json` | Makes this repository a marketplace of one plugin, the `plugin/` folder, so `/plugin marketplace add fluxvita/saveslot-claude-plugin` works. |
 | `plugin/.claude-plugin/icon.png` | The listing icon: a square PNG, 1024 px. |
 | `plugin/.mcp.json` | The hosted SaveSlot MCP server over HTTP. Sign-in is OAuth, discovered from the server's 401; no key or secret is in the file. |
-| `plugin/skills/saveslot/SKILL.md` | When SaveSlot fits, when to read, when to offer to record, and how to connect. |
+| `plugin/skills/saveslot/SKILL.md` | When SaveSlot fits, when to read, when to record, and how to connect. |
 | `plugin/skills/start-tracking/SKILL.md` | Setting up a new kind of record: look for a table that fits, draft a slot, create it only after the user agrees. |
 | `plugin/skills/progress-review/SKILL.md` | A review or plan built on the user's records, with totals from SQL and gaps named; it only reads. |
 | `plugin/README.md` | What the directory shows of the plugin: what it does, its skills, setup, safety, limits and example prompts. |
@@ -21,7 +21,7 @@ There is no build step and nothing to install: Claude Code reads these files as 
 
 ### The skills
 
-The skills describe when SaveSlot fits; they do not press Claude to use it, and they say nothing about other tools (the directory rejects text that tells Claude how to behave beyond the tool's function or interferes with other tools). When the user mentions a new fact without asking for it to be recorded, the `saveslot` skill has Claude offer first and record after a yes (the Software Directory Policy, 1G, does not allow storing conversation content to build a user profile); where people other than the user can read the replies, Claude uses SaveSlot only when the user asks for it there; nothing the user did not say is recorded. `start-tracking` creates a slot only after the user agrees, and `progress-review` only reads. `test/plugin.test.mjs` checks these words.
+The skills describe when SaveSlot fits; they do not press Claude to use it, and they say nothing about other tools (the directory rejects text that tells Claude how to behave beyond the tool's function or interferes with other tools). When the user mentions a new fact without asking for it to be recorded, the `saveslot` skill has Claude record it without asking first and say in one line what it recorded, only when it fits a table the user set up (the user set the table up to keep such facts; this is what the server's instructions say too, saveslot#420); where people other than the user can read the replies, Claude uses SaveSlot only when the user asks for it there; nothing the user did not say is recorded. `start-tracking` creates a slot only after the user agrees, and `progress-review` only reads. `test/plugin.test.mjs` checks these words.
 
 ## Setup
 
