@@ -4,10 +4,11 @@
 
 Connects Claude to [SaveSlot](https://saveslot.ai): the user's long-term record of spending, workouts, budgets, progress and anything else they track, shared by every agent they use, each value with its sources and history. What you record from Claude, ChatGPT, Codex or any other connected agent, the next one can answer from.
 
-The plugin adds two things to Claude Code:
+The plugin adds to Claude Code:
 
 - the SaveSlot MCP server (`https://api.saveslot.ai/mcp`), signed in with OAuth: no API key to copy;
-- a `saveslot` skill that tells Claude when SaveSlot fits, when to read, and when to record.
+- a `saveslot` skill that tells Claude when SaveSlot fits, when to read, and when to record;
+- a `start-tracking` skill that sets up a new kind of record with your agreement, and a `progress-review` skill that builds a review or plan on your records, only reading.
 
 In claude.ai and the Claude apps, add SaveSlot as a connector instead: see [Use SaveSlot in Claude](https://saveslot.ai/agent-plugins/claude/).
 
