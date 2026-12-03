@@ -2,7 +2,7 @@
   "name": "saveslot",
   "displayName": "SaveSlot",
   "version": "0.3.0",
-  "description": "Your own long-term records in Claude: spending, budgets, workouts, body measurements, meals, sleep, tasks and anything else you track, kept in SaveSlot, where every AI agent you use reads and updates the same copy. Ask about your numbers and progress, get reviews and plans built on your own data, and start tracking something new in plain language. A fact you mention that fits one of your tables is recorded, and Claude says in one line what it recorded so you can have it changed or undone. Uses the hosted SaveSlot MCP server, signed in with OAuth.",
+  "description": "Your own long-term records in Claude: spending, budgets, workouts, body measurements, meals, sleep, tasks and anything else you track, kept in SaveSlot, where every AI agent you use reads and updates the same copy. Ask about your numbers and progress, get reviews and plans built on your own data, and start tracking something new in plain language. Claude records what you ask it to, asks before recording a fact you only mention, and creates new tables only after you agree. Uses the hosted SaveSlot MCP server, signed in with OAuth.",
   "author": {
     "name": "FluxVita",
     "url": "https://saveslot.ai"

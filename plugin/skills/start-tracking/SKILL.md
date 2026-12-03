@@ -19,7 +19,7 @@ Sets up a place in SaveSlot for a new kind of record, with the user's agreement,
 2. **Draft it small.** Propose one slot with the fewest tables that hold what the user described: for each table, its fields, each field's type and unit (kg, minutes, the currency they used), and which fields every record needs. Name things in the user's words. Ask only about what changes the shape, such as one currency or several, or sets and reps as well as weight.
 3. **Show it in plain words**, a short list of tables and fields, and ask whether to create it.
 4. **Create it only after the user agrees**, with `saveslot_schema_draft`. Change the draft as they ask and show it again before creating.
-5. **Record what they already said.** If the user gave entries while asking ("I spent 38 on lunch, start tracking my food spending"), record them once the slot exists, and say in one line what you recorded.
+5. **Offer to record what they already said.** If the user gave entries while asking ("I spent 38 on lunch, start tracking my food spending"), ask together with the draft whether to record them too, and record them once the slot exists and they agreed.
 
 When the connection cannot create slots (the tool says so), tell the user: only a connection that can see every slot can create one.
 

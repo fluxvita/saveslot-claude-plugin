@@ -12,7 +12,7 @@
 | `.claude-plugin/marketplace.json` | 把本仓库变成只含一个插件（`plugin/` 文件夹）的 marketplace，`/plugin marketplace add fluxvita/saveslot-claude-plugin` 才能用。 |
 | `plugin/.claude-plugin/icon.png` | 列表图标：方形 PNG，1024 像素。 |
 | `plugin/.mcp.json` | 托管的 SaveSlot MCP 服务，走 HTTP。登录用 OAuth，从服务器的 401 自动发现；文件里没有密钥。 |
-| `plugin/skills/saveslot/SKILL.md` | 什么时候适合用 SaveSlot、什么时候查、什么时候记，以及怎么接上。 |
+| `plugin/skills/saveslot/SKILL.md` | 什么时候适合用 SaveSlot、什么时候查、什么时候提议记下来，以及怎么接上。 |
 | `plugin/skills/start-tracking/SKILL.md` | 开始记录一类新的事：先找有没有合适的表，再起草，用户同意后才创建。 |
 | `plugin/skills/progress-review/SKILL.md` | 根据用户的记录做回顾或计划：合计用 SQL 算，缺的日子说出来；只读不改。 |
 | `plugin/README.md` | 插件目录里展示的说明：能做什么、包含的技能、安装、安全规则、限制和示例提问。 |
@@ -21,7 +21,7 @@
 
 ### 技能
 
-技能说明什么时候适合用 SaveSlot，不催 Claude 去用，也不提别的工具（插件目录会拒绝要求 Claude 做工具职能以外的事、或干扰别的工具的文字）。用户顺口提到一条新数据时，`saveslot` 技能让 Claude 不先问、直接记下，并用一句话说明记了什么；用户没说出口的不记。在群聊等别人也能看到回复的地方，只有用户在那里要求时才用 SaveSlot。`start-tracking` 只在用户同意后才创建，`progress-review` 只读不改。`test/plugin.test.mjs` 会检查这些措辞。
+技能说明什么时候适合用 SaveSlot，不催 Claude 去用，也不提别的工具（插件目录会拒绝要求 Claude 做工具职能以外的事、或干扰别的工具的文字）。用户提到一条新数据但没让记时，`saveslot` 技能让 Claude 先问一句，用户同意再记（插件目录政策 1G 不允许把对话内容存下来给用户建档案）；用户没说出口的不记。在群聊等别人也能看到回复的地方，只有用户在那里要求时才用 SaveSlot。`start-tracking` 只在用户同意后才创建，`progress-review` 只读不改。`test/plugin.test.mjs` 会检查这些措辞。
 
 ## 准备
 

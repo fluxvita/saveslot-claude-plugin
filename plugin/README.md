@@ -29,7 +29,7 @@ The plugin uses the hosted SaveSlot MCP server, `https://api.saveslot.ai/mcp`, c
 ## What Claude does with your records
 
 - **Reads** them when you ask about your own numbers, progress or past, or want a plan or summary built on them.
-- **Records** what you ask it to record or correct. When you mention a new fact that fits one of your tables ("lunch was 38"), it records it without asking first and ends its reply with one line saying what it recorded, so you can have it changed or undone. When your words leave out something the record needs, it asks.
+- **Records** what you ask it to record or correct. When you mention a new fact that fits one of your tables ("lunch was 38"), it asks in one short question whether to record it, and records it once you agree.
 - **Never records** what you only ask about, suppose or chat about, or what it inferred and you did not say.
 - **Creates new tables** only after you agree to the draft it shows you.
 - **In group chats**, channels, meetings and anywhere else other people can read the replies, it uses SaveSlot only when you ask for it there, and replies with only what you asked for.
