@@ -5,7 +5,7 @@ Connects Claude to [SaveSlot](https://saveslot.ai), the open-source database all
 This folder is the plugin as Claude Code reads it:
 
 - `.mcp.json`: the hosted SaveSlot MCP server, `https://api.saveslot.ai/mcp`, signed in with OAuth. The file holds no key or secret.
-- `skills/saveslot/SKILL.md`: when SaveSlot fits, when Claude reads, when it offers to record, and how to connect.
+- `skills/saveslot/SKILL.md`: when SaveSlot fits, when Claude reads, when it records, and how to connect.
 
 The plugin holds no data and sends nothing by itself. Claude calls the SaveSlot server only when it uses a SaveSlot tool, with the token from the user's sign-in. Nothing else runs: there are no hooks, commands, scripts or local servers.
 
