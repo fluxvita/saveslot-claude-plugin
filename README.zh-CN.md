@@ -4,10 +4,11 @@
 
 把 Claude 接到 [SaveSlot](https://saveslot.ai)：你长期记录的开销、训练、预算、进度和其他想跟踪的事，所有 Agent 共用一份，每个值都带来源和历史。你在 Claude、ChatGPT、Codex 或其他已接入的 Agent 里记下的，下一个 Agent 都能接着用。
 
-插件给 Claude Code 加两样东西：
+插件给 Claude Code 加这些东西：
 
 - SaveSlot 的 MCP 服务（`https://api.saveslot.ai/mcp`），用 OAuth 登录，不用复制 API 密钥；
-- 一个 `saveslot` 技能，告诉 Claude 什么时候适合用 SaveSlot、什么时候查、什么时候提议记下来。
+- 一个 `saveslot` 技能，告诉 Claude 什么时候适合用 SaveSlot、什么时候查、什么时候提议记下来；
+- 一个 `start-tracking` 技能，经你同意后开始记录一类新的事；一个 `progress-review` 技能，根据你的记录做回顾或计划，只读不改。
 
 在 claude.ai 和 Claude 应用里，改用连接器接入，见[在 Claude 里使用 SaveSlot](https://saveslot.ai/agent-plugins/claude/)。
 
