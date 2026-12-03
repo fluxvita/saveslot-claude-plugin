@@ -53,9 +53,12 @@ test('the skill describes when to use SaveSlot; it does not press Claude or stee
   }
 })
 
-test('the skill records a fact the user mentions without asking first, says what it recorded, and stays out of shared conversations unless asked', () => {
-  assert.match(skill, /record it without asking first, and end your reply with one short line saying what you recorded/)
-  assert.doesNotMatch(skill, /offer to record/)
+test('the skill offers before recording what the user did not ask to record, and stays out of shared conversations unless asked', () => {
+  // The Software Directory Policy (1G) does not allow persistently storing conversation content to
+  // build a user profile, and this plugin is reviewed against it: a fact the user only mentions is
+  // recorded after they agree. Plugins for hosts outside the directory may record directly.
+  assert.match(skill, /offer to record it, in one short question, and record it once they agree/)
+  assert.doesNotMatch(skill, /record it without asking first/)
   assert.match(skill, /use SaveSlot only when the user asks for it there/)
   assert.match(skill, /only asking, supposing or chatting/)
   assert.match(skill, /nothing they did not say/)
