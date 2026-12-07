@@ -7,7 +7,7 @@
   },
   "plugins": [
     {
-      "name": "saveslot",
+      "name": "saveslot-ai",
       "source": "./plugin",
       "description": "Your own long-term records in Claude: ask about them, review your progress and start tracking something new. Shared by every agent you use."
     }

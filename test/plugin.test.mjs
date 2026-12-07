@@ -23,18 +23,18 @@ const skills = Object.fromEntries(
 )
 const readme = await read('plugin/README.md')
 
-test('the plugin is named saveslot, versioned, and licensed Apache-2.0', () => {
-  assert.equal(plugin.name, 'saveslot')
+test('the plugin is named saveslot-ai, versioned, and licensed Apache-2.0', () => {
+  assert.equal(plugin.name, 'saveslot-ai')
   assert.match(plugin.version, /^\d+\.\d+\.\d+$/)
   assert.equal(plugin.license, 'Apache-2.0')
   assert.equal(plugin.repository, 'https://github.com/fluxvita/saveslot-claude-plugin')
 })
 
-test('the marketplace lists this plugin from the plugin/ folder, at the same name', () => {
+test('the marketplace saveslot lists this plugin, saveslot-ai, from the plugin/ folder', () => {
   assert.equal(marketplace.name, 'saveslot')
   assert.deepEqual(
     marketplace.plugins.map((p) => [p.name, p.source]),
-    [['saveslot', './plugin']],
+    [['saveslot-ai', './plugin']],
   )
 })
 

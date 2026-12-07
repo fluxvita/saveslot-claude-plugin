@@ -16,12 +16,12 @@ In claude.ai and the Claude apps, add SaveSlot as a connector instead: see [Use 
 
 ```text
 /plugin marketplace add fluxvita/saveslot-claude-plugin
-/plugin install saveslot@saveslot
+/plugin install saveslot-ai@saveslot
 ```
 
-Or from a terminal: `claude plugin marketplace add fluxvita/saveslot-claude-plugin`, then `claude plugin install saveslot@saveslot`.
+Or from a terminal: `claude plugin marketplace add fluxvita/saveslot-claude-plugin`, then `claude plugin install saveslot-ai@saveslot`.
 
-Then run `/mcp`, select `plugin:saveslot:saveslot` and authenticate. A browser page opens: sign in to SaveSlot (or create a free account) and choose what Claude may do. Try "what did I spend on food this month?".
+Then run `/mcp`, select `plugin:saveslot-ai:saveslot` and authenticate. A browser page opens: sign in to SaveSlot (or create a free account) and choose what Claude may do. Try "what did I spend on food this month?".
 
 ## What Claude does with it
 
@@ -38,13 +38,13 @@ From a terminal:
 
 ```sh
 claude plugin marketplace update saveslot
-claude plugin update saveslot@saveslot
-claude plugin uninstall saveslot@saveslot
+claude plugin update saveslot-ai@saveslot
+claude plugin uninstall saveslot-ai@saveslot
 ```
 
 ## Troubleshooting
 
-- **No SaveSlot tools.** Run `/mcp`; if `plugin:saveslot:saveslot` says it needs authentication, authenticate it.
+- **No SaveSlot tools.** Run `/mcp`; if `plugin:saveslot-ai:saveslot` says it needs authentication, authenticate it.
 - **Calls fail with an authorization error.** The connection was revoked or expired. Authenticate again from `/mcp`.
 - **The sign-in page does not open.** `/mcp` prints the address; open it in a browser on the same machine.
 

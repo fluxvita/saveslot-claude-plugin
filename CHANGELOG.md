@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1
+
+- The plugin is now named `saveslot-ai`; it is still shown as SaveSlot. The plugin directory turned down the name `saveslot` as too close to another listing. Install it with `/plugin install saveslot-ai@saveslot`; if you installed `saveslot@saveslot`, uninstall it and install `saveslot-ai@saveslot`, then authenticate `plugin:saveslot-ai:saveslot` in `/mcp` again.
+
 ## 0.4.0
 
 - A fact the user mentions that fits one of the tables they set up is recorded without asking first, and the reply says in one line what was recorded, so they can have it changed or undone. A fact that fits none of their tables is not recorded. This matches the server's instructions (saveslot#420). `start-tracking` records the entries the user gave once the new slot exists.

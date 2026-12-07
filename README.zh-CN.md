@@ -16,12 +16,12 @@
 
 ```text
 /plugin marketplace add fluxvita/saveslot-claude-plugin
-/plugin install saveslot@saveslot
+/plugin install saveslot-ai@saveslot
 ```
 
-或在终端里：`claude plugin marketplace add fluxvita/saveslot-claude-plugin`，再 `claude plugin install saveslot@saveslot`。
+或在终端里：`claude plugin marketplace add fluxvita/saveslot-claude-plugin`，再 `claude plugin install saveslot-ai@saveslot`。
 
-然后运行 `/mcp`，选中 `plugin:saveslot:saveslot` 并完成认证。浏览器会打开一个页面：登录 SaveSlot（没有账号可以免费注册），选择允许 Claude 做哪些事。之后问一句「这个月吃饭花了多少？」试试。
+然后运行 `/mcp`，选中 `plugin:saveslot-ai:saveslot` 并完成认证。浏览器会打开一个页面：登录 SaveSlot（没有账号可以免费注册），选择允许 Claude 做哪些事。之后问一句「这个月吃饭花了多少？」试试。
 
 ## Claude 会怎么用
 
@@ -38,13 +38,13 @@
 
 ```sh
 claude plugin marketplace update saveslot
-claude plugin update saveslot@saveslot
-claude plugin uninstall saveslot@saveslot
+claude plugin update saveslot-ai@saveslot
+claude plugin uninstall saveslot-ai@saveslot
 ```
 
 ## 排错
 
-- **看不到 SaveSlot 的工具**：运行 `/mcp`，如果 `plugin:saveslot:saveslot` 显示需要认证，完成认证即可。
+- **看不到 SaveSlot 的工具**：运行 `/mcp`，如果 `plugin:saveslot-ai:saveslot` 显示需要认证，完成认证即可。
 - **调用报授权错误**：连接已被撤销或过期，在 `/mcp` 里重新认证。
 - **登录页没有自动打开**：`/mcp` 会打印地址，在同一台机器的浏览器里打开。
 
