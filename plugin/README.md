@@ -19,8 +19,8 @@ Use it to ask about your own numbers and progress, get reviews and plans built o
 
 ## Setup
 
-1. Install the plugin: `/plugin install saveslot --marketplace fluxvita/saveslot-claude-plugin`.
-2. Run `/mcp`, select `plugin:saveslot:saveslot` and authenticate.
+1. Install the plugin: `/plugin install saveslot-ai --marketplace fluxvita/saveslot-claude-plugin`.
+2. Run `/mcp`, select `plugin:saveslot-ai:saveslot` and authenticate.
 3. In the browser page that opens, sign in to SaveSlot (or create a free account) and choose what Claude may do.
 4. Ask "what is in my SaveSlot?", or "I want to start tracking my runs" on a new account.
 

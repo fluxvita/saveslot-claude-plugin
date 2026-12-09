@@ -48,7 +48,7 @@ In a group chat, a channel, a meeting, a shared document or screen, or anywhere 
 
 If the SaveSlot tools are not available, or a call fails with an authorization error, the connection is not set up yet. Tell the user and point them to the steps; they sign in themselves:
 
-1. In Claude Code, run `/mcp`, select `plugin:saveslot:saveslot`, and choose to authenticate. A browser page opens for signing in to SaveSlot and choosing what Claude may do.
+1. In Claude Code, run `/mcp`, select `plugin:saveslot-ai:saveslot`, and choose to authenticate. A browser page opens for signing in to SaveSlot and choosing what Claude may do.
 2. No SaveSlot account yet: create one free at https://saveslot.ai first.
 
 The user can see and revoke this connection on the Agents page at https://app.saveslot.ai.
