@@ -9,6 +9,8 @@ SaveSlot keeps the user's own records: the things that change over time and that
 
 The tools come from this plugin's `saveslot` MCP server, which needs SaveSlot 0.5 or later. The server's own instructions say how to read and write correctly. This skill says when SaveSlot fits, how to go about each kind of request, and how to connect.
 
+Spending and budget summaries are for information only. They are not professional financial advice.
+
 ## When it fits
 
 Any structured fact about the user's life or work that they would want to look up, total, compare or keep correct later. For example:

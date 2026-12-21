@@ -254,3 +254,9 @@ test('the plugin folder holds only what the directory takes from an unverified o
   }
   await walk(new URL('plugin/', root))
 })
+
+test('财务分析须在目录可见的说明和相关技能中注明用途限制', async () => {
+  for (const file of ['README.md', 'skills/saveslot/SKILL.md', 'skills/progress-review/SKILL.md']) {
+    assert.match(await read('plugin/' + file), /not professional financial advice/i, file + ' 须声明内容不构成专业财务建议')
+  }
+})
