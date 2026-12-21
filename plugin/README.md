@@ -4,6 +4,8 @@ SaveSlot for Claude connects Claude to the user's [SaveSlot](https://saveslot.ai
 
 Use it to ask about your own numbers and progress, get reviews and plans built on your own data, record what you did, and start tracking something new, all in plain language.
 
+Spending and budget summaries are for information only. They are not professional financial advice.
+
 ## What you can do
 
 - Ask about your own records: "what did I spend on food this month?", "when did I last run?".

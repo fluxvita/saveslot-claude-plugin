@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.1
+
+Needs SaveSlot 0.5 or later.
+
+- Clarify that spending and budget reviews are for information only and do not constitute professional financial advice.
+
 ## 0.5.0
 
 Needs SaveSlot 0.5 or later; the hosted server at `https://api.saveslot.ai/mcp` runs 0.5.1. Earlier versions of the plugin name SaveSlot 0.4's tools, which 0.5 answers as unknown tools: update the plugin.

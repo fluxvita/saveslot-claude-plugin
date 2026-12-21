@@ -14,6 +14,8 @@
 
 在 claude.ai 和 Claude 应用里，改用连接器接入，见[在 Claude 里使用 SaveSlot](https://saveslot.ai/agent-plugins/claude/)。
 
+收支和预算分析仅供参考，不构成专业财务建议。
+
 ## 安装
 
 ```text

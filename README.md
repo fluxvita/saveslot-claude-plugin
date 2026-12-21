@@ -14,6 +14,8 @@ It needs SaveSlot 0.5 or later; the hosted server runs it.
 
 In claude.ai and the Claude apps, add SaveSlot as a connector instead: see [Use SaveSlot in Claude](https://saveslot.ai/agent-plugins/claude/).
 
+Spending and budget summaries are for information only. They are not professional financial advice.
+
 ## Install
 
 ```text

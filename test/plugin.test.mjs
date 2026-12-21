@@ -254,3 +254,9 @@ test('the plugin folder holds only what the directory takes from an unverified o
   }
   await walk(new URL('plugin/', root))
 })
+
+test('the plugin README and the skills that summarize spending and budgets say they are not professional financial advice', async () => {
+  for (const file of ['README.md', 'skills/saveslot/SKILL.md', 'skills/progress-review/SKILL.md']) {
+    assert.match(await read('plugin/' + file), /not professional financial advice/i, file)
+  }
+})

@@ -7,6 +7,8 @@ description: A review, recap or plan built on the user's own SaveSlot records, s
 
 Builds a review or a plan on what the user recorded in SaveSlot, with the numbers and dates it rests on. It only reads: nothing is recorded or changed.
 
+Spending and budget summaries are for information only. They are not professional financial advice.
+
 ## Tools
 
 - `slot_list`, `slot_describe`: which tables hold the records, their fields and units.
