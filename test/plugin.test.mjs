@@ -22,6 +22,41 @@ const skills = Object.fromEntries(
   ),
 )
 const readme = await read('plugin/README.md')
+const readmes = {
+  'plugin/README.md': readme,
+  'README.md': await read('README.md'),
+  'README.zh-CN.md': await read('README.zh-CN.md'),
+}
+
+// The tools saveslot 0.5 lists over MCP to a connection with read, write, schema and delete
+// permissions: the hosted server (0.5.1) lists them all, the channel tools too, and deletion_apply
+// only with "Delete records" (fluxvita/saveslot v0.5.1, packages/server/src/mcp/__golden__/
+// tools-list-*.txt). record_lookup and the artifact_* tools are not served by 0.5.1, so a skill
+// that names them fails here.
+const TOOLS = [
+  'slot_list', 'slot_describe', 'slot_definition',
+  'record_read', 'record_sql',
+  'history_show', 'history_as_of', 'history_changes',
+  'source_find', 'source_get',
+  'pending_list', 'pending_show', 'pending_resolve',
+  'record_write', 'record_undo', 'record_upsert',
+  'slot_create', 'slot_change',
+  'deletion_preview', 'deletion_apply',
+  'skill_read',
+  'channel_list', 'channel_tables',
+]
+// The 0.4 names, answered as unknown tools by 0.5.
+const OLD_TOOLS = /\bsaveslot_(catalog|query|sql|history|sources|pending|write|resolve|schema_draft|channels)\b/
+
+// Every `name` in backticks that looks like a tool (group_action, lower case), minus the SQL
+// function of record_sql and the parameter and field names the skills spell out.
+const NOT_TOOLS = new Set(['saveslot_today', 'include_later', 'confirm_url', 'connect_at'])
+const toolsNamed = (text) =>
+  [...text.matchAll(/`([a-z]+_[a-z_]+)(?:\(\))?`/g)].map(([, name]) => name).filter((name) => !NOT_TOOLS.has(name))
+
+// Tools no skill needs to name, each with the reason. Empty while every tool has a place in a skill;
+// a tool added here needs a reason a reviewer can check.
+const NOT_IN_SKILLS = new Map([])
 
 test('the plugin is named saveslot-ai, versioned, and licensed Apache-2.0', () => {
   assert.equal(plugin.name, 'saveslot-ai')
@@ -78,12 +113,89 @@ test('the skill records a mentioned fact that fits a table the user set up, says
   assert.match(skill, /nothing they did not say/)
 })
 
-test('start-tracking creates a slot only after the user agrees, and progress-review only reads', () => {
-  assert.match(skills['start-tracking'], /Create it only after the user agrees/)
-  assert.match(skills['progress-review'], /It only reads: nothing is recorded or changed/)
-  assert.doesNotMatch(skills['progress-review'], /saveslot_(write|schema_draft|resolve)/)
-  assert.match(skills['progress-review'], /report the numbers it returns rather than adding rows up yourself/i)
-  assert.match(skills['progress-review'], /saveslot_today\(\)/)
+test('start-tracking creates a slot when the user asks for one and says what it set up, and progress-review only reads', () => {
+  const start = skills['start-tracking']
+  // R3 of saveslot 0.5: create a slot when asked for one, then say its tables, fields and units;
+  // ask only when it is unclear they asked.
+  assert.match(start, /Call `skill_read` to list SaveSlot's guides/)
+  assert.match(start, /\*\*Create it when they asked for it\.\*\*/)
+  assert.match(start, /Ask first only when it is unclear they want it kept/)
+  assert.match(start, /Show a plan before creating only when they ask to see one/)
+  assert.match(start, /their fields in plain words with units/)
+  assert.doesNotMatch(start, /only after the user agrees|ask whether to create it/i)
+  assert.match(start, /Record only what the user said/)
+  const review = skills['progress-review']
+  assert.match(review, /It only reads: nothing is recorded or changed/)
+  for (const tool of ['record_write', 'record_undo', 'record_upsert', 'pending_resolve', 'slot_create', 'slot_change', 'deletion_apply']) {
+    assert.doesNotMatch(review, new RegExp(`\\b${tool}\\b`), `progress-review names ${tool}`)
+  }
+  assert.match(review, /report the numbers it returns rather than adding rows up yourself/i)
+  assert.match(review, /saveslot_today\(\)/)
+})
+
+test('every tool a skill names is in the saveslot 0.5 tool list', () => {
+  for (const [name, text] of Object.entries(skills)) {
+    const named = toolsNamed(text)
+    assert.ok(named.length > 0, `${name} names no tool`)
+    for (const tool of named) assert.ok(TOOLS.includes(tool), `${name}: ${tool} is not a saveslot 0.5 tool`)
+  }
+})
+
+test('every saveslot 0.5 tool is named in a skill, or listed with a reason as not needing one', () => {
+  const named = new Set(Object.values(skills).flatMap(toolsNamed))
+  for (const [tool, reason] of NOT_IN_SKILLS) {
+    assert.ok(TOOLS.includes(tool), `${tool} is not a saveslot 0.5 tool`)
+    assert.ok(reason.trim().length > 0, `${tool} needs a reason`)
+    assert.ok(!named.has(tool), `${tool} is named in a skill; take it off NOT_IN_SKILLS`)
+  }
+  for (const tool of TOOLS) assert.ok(named.has(tool) || NOT_IN_SKILLS.has(tool), `no skill names ${tool}`)
+})
+
+test('no skill, README, CHANGELOG entry or the manifest names a 0.4 tool', async () => {
+  const top = (await read('CHANGELOG.md')).split(/^## /m)[1]
+  const texts = { ...skills, ...readmes, 'plugin.json': JSON.stringify(plugin), CHANGELOG: top }
+  for (const [name, text] of Object.entries(texts)) {
+    // The README's troubleshooting line names an old tool to say the plugin is out of date.
+    const rest = text.replace(/tools such as `saveslot_catalog`|`saveslot_catalog` 之类/g, '')
+    assert.doesNotMatch(rest, OLD_TOOLS, name)
+  }
+  assert.match(top, /Needs SaveSlot 0\.5 or later/)
+})
+
+test('the skill covers corrections, undo, pending items and deleting as saveslot 0.5 has them', () => {
+  // R5: naming a record in a message is the confirmation; an OK to a list Claude drew up is not.
+  assert.match(skill, /revoke only records the user names one by one/i)
+  assert.match(skill, /an OK to a list you drew up is not/)
+  assert.doesNotMatch(skill, /after they confirm the list/)
+  assert.match(skill, /undo it with `record_undo`, one call per row it changed/)
+  assert.match(skill, /`deletion_preview` shows what it would remove/)
+  assert.match(skill, /`deletion_apply` only once they agree to it/)
+  assert.match(skill, /`pending_list` lists the items and `pending_show` shows one/)
+  assert.match(skill, /hand them its `confirm_url`, or `reject` it/)
+  assert.match(skill, /tell the user what it is now and who changed it, and write once they answer/)
+  assert.match(skill, /pass back the `ver` and `sv` you read/)
+  assert.match(skill, /one summary per activity or day/)
+  assert.match(skill, /What the user says goes in with `record_write`/)
+  assert.match(skill, /read the full document with `slot_definition`, change it and hand it to `slot_change`/)
+  assert.match(skill, /on the My agents page/)
+  assert.doesNotMatch(skill, /record_lookup/)
+})
+
+test('the skill covers connected data sources as saveslot 0.5 describes them', () => {
+  assert.match(skill, /## Connected data sources/)
+  assert.match(skill, /Add all of them to that slot in one `slot_change` that only adds linked tables/)
+  assert.match(skill, /do it without asking first and then tell them what was added/)
+  assert.match(skill, /`"refresh": true`/)
+  assert.match(skill, /`connect_at`/)
+  assert.match(skill, /Write nothing to it/)
+  for (const [name, text] of Object.entries(readmes)) assert.match(text, /data source|数据源/, `${name} mentions data sources`)
+})
+
+test('a fact the user only mentions that fits no table gets no new table', () => {
+  // The directory checks that the install description tells the user what Claude records and
+  // creates. saveslot 0.5's R2 would add a table for such a fact; the plugin asks instead.
+  assert.match(skill, /A fact that fits none of their tables is not recorded: when they only mention it, add no table for it/)
+  assert.match(readme, /When you only mention something no table fits, it adds no table/)
 })
 
 test('the description and the README say that Claude records a mentioned fact that fits a table the user set up, and says so', () => {
